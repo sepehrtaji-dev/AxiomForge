@@ -4,9 +4,7 @@ WORKDIR /app
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    PIP_NO_CACHE_DIR=1 \
-    GRADIO_SERVER_NAME=0.0.0.0 \
-    GRADIO_SERVER_PORT=7860
+    PIP_NO_CACHE_DIR=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
@@ -20,6 +18,6 @@ COPY . .
 
 RUN mkdir -p /app/math-data /app/artifacts
 
-EXPOSE 7860
+EXPOSE 8000
 
-CMD ["python", "app.py"]
+CMD ["uvicorn", "web.server:app", "--host", "0.0.0.0", "--port", "8000"]
