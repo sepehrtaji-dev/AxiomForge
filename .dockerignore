@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+venv
+__pycache__
+.pytest_cache
+.ipynb_checkpoints
+*.py[cod]
+.env
+.env.*
+artifacts
+math-data/*
+!math-data/.gitkeep
+notebooks

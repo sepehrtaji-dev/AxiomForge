@@ -1,0 +1,23 @@
+services:
+  mathmodel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: axiomforge:latest
+    container_name: axiomforge
+    ports:
+      - "${GRADIO_HOST_PORT:-7860}:7860"
+    environment:
+      MATH_BASE_MODEL: ${MATH_BASE_MODEL:-Qwen/Qwen2.5-Math-1.5B-Instruct}
+      MATH_ADAPTER: ${MATH_ADAPTER:-artifacts/mathmodel/best_adapter}
+      GRADIO_SERVER_NAME: 0.0.0.0
+      GRADIO_SERVER_PORT: 7860
+    volumes:
+      - ./math-data:/app/math-data:ro
+      - ./artifacts:/app/artifacts
+      - hf-cache:/root/.cache/huggingface
+    gpus: all
+    restart: unless-stopped
+
+volumes:
+  hf-cache:
