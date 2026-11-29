@@ -8,9 +8,9 @@ from utils import extract_boxed, is_finite_number, normalize_text, pick_columns
 @pytest.mark.parametrize(
     ("source", "expected"),
     [
-        (r"Answer: \\boxed{42}", "42"),
-        (r"\\boxed{\\frac{1}{2}}", r"\\frac{1}{2}"),
-        (r"First \\boxed{1}, then \\boxed{x+{2}}", "x+{2}"),
+        (r"Answer: \boxed{42}", "42"),
+        (r"\boxed{\frac{1}{2}}", r"\frac{1}{2}"),
+        (r"First \boxed{1}, then \boxed{x+{2}}", "x+{2}"),
         ("No boxed answer here", None),
         ("", None),
         (None, None),
